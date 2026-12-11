@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Навыки — {{ material.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ material.title }}</h1>
+  <p>Материал #{{ material.id }}, анализ #{{ analysis.id }}. Рекомендуемые шаблоны: {{ recommended|join(', ') }}</p>
+</section>
+
+<section class="panel">
+  <h2>Навыки</h2>
+  <ul class="skills">
+    {% for s in skills %}
+    <li>
+      <div class="skill-head">
+        <strong>{{ s.name }}</strong>
+        <span>{{ s.id }} · {{ ((s.confidence or 0) * 100)|round|int }}%</span>
+      </div>
+      <p>{{ s.rationale }}</p>
+      {% if s.evidence %}<blockquote>{{ s.evidence }}</blockquote>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>2. Сгенерировать игру</h2>
+  <form action="/generate" method="post" class="stack">
+    <input type="hidden" name="material_id" value="{{ material.id }}">
+    <input type="hidden" name="analysis_id" value="{{ analysis.id }}">
+    <label>
+      Шаблон
+      <select name="template_id">
+        <option value="">Авто ({{ recommended[0] if recommended else 'quiz' }})</option>
+        {% for t in templates_meta %}
+        <option value="{{ t.id }}">{{ t.name }} ({{ t.id }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Число вопросов
+      <input type="number" name="question_count" value="8" min="3" max="15">
+    </label>
+    <button type="submit">Сгенерировать и заполнить шаблон</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Фрагмент материала</h2>
+  <pre class="material">{{ material.content[:2000] }}{% if material.content|length > 2000 %}…{% endif %}</pre>
+</section>
+{% endblock %}

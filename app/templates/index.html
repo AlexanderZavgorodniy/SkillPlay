@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Загрузка материала — MVP{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Материал → навыки → игра</h1>
+  <p>Загрузите конспект или вставьте текст. DeepSeek разметит навыки из словаря ({{ skills_count }}), сгенерирует вопросы и заполнит шаблон.</p>
+</section>
+
+<section class="panel">
+  <h2>1. Материал</h2>
+  <form action="/analyze" method="post" enctype="multipart/form-data" class="stack">
+    <label>
+      Название
+      <input type="text" name="title" placeholder="Тема урока">
+    </label>
+    <label>
+      Текст
+      <textarea name="text" rows="12" placeholder="Вставьте конспект, описание или фрагмент презентации..."></textarea>
+    </label>
+    <label>
+      Или файл (.txt / .md / .pdf)
+      <input type="file" name="file" accept=".txt,.md,.pdf,text/plain,application/pdf">
+    </label>
+    <button type="submit">Определить навыки</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Шаблоны игр</h2>
+  <ul class="cards-list">
+    {% for t in templates_meta %}
+    <li>
+      <strong>{{ t.name }}</strong>
+      <span>{{ t.id }}</span>
+      <p>{{ t.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if games %}
+<section class="panel">
+  <h2>Последние игры</h2>
+  <ul class="plain-list">
+    {% for g in games %}
+    <li>
+      <a href="/games/{{ g.id }}">#{{ g.id }} {{ g.title }}</a>
+      <em>{{ g.template_id }}</em>
+      {% if g.public_token %}
+      · <a href="/play/{{ g.public_token }}">играть</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

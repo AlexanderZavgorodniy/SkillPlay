@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ game.title }}</h1>
+  <p>
+    Игра #{{ game.id }} · шаблон <strong>{{ template_meta.name or game.template_id }}</strong>
+    {% if material %} · материал #{{ material.id }}{% endif %}
+  </p>
+</section>
+
+<section class="panel share">
+  <h2>Публичная ссылка</h2>
+  <p class="meta">Анонимный игрок может пройти игру по этой ссылке без входа.</p>
+  <div class="share-row">
+    <input type="text" id="play-link" readonly value="{{ play_url }}">
+    <a class="button-link" href="{{ play_url }}" target="_blank" rel="noopener">Открыть</a>
+    <button type="button" id="copy-play-link">Копировать</button>
+  </div>
+</section>
+<script>
+  document.getElementById("copy-play-link").addEventListener("click", async () => {
+    const input = document.getElementById("play-link");
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch (_) {
+      input.select();
+      document.execCommand("copy");
+    }
+  });
+</script>
+
+{% if analysis and analysis.questions_json %}
+<section class="panel">
+  <h2>Вопросы по материалу</h2>
+  <ol class="questions">
+    {% for q in analysis.questions_json %}
+    <li>
+      <strong>{{ q.question }}</strong>
+      <div>Ответ: {{ q.answer }}</div>
+      <div class="meta">навыки: {{ q.skill_ids|join(', ') }} · {{ q.difficulty }}</div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if analysis and analysis.skills_json %}
+<section class="panel">
+  <h2>Навыки</h2>
+  <ul class="plain-list">
+    {% for s in analysis.skills_json %}
+    <li>{{ s.name }} <em>({{ s.id }})</em></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Превью шаблона</h2>
+  {% if game.template_id == 'quiz' %}
+    {% for item in game.payload_json['items'] %}
+    <article class="preview-item">
+      <h3>{{ loop.index }}. {{ item.question }}</h3>
+      <ul>
+        {% for opt in item.options %}
+        <li class="{% if opt.is_correct %}ok{% endif %}">{{ opt.text }}{% if opt.is_correct %} ✓{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="meta">{{ item.skill_id }}{% if item.explanation %} · {{ item.explanation }}{% endif %}</p>
+    </article>
+    {% endfor %}
+  {% elif game.template_id == 'matching' %}
+    <table class="simple">
+      <thead><tr><th>Термин</th><th>Определение</th><th>Навык</th></tr></thead>
+      <tbody>
+      {% for pair in game.payload_json['pairs'] %}
+        <tr><td>{{ pair.term }}</td><td>{{ pair.definition }}</td><td>{{ pair.skill_id }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% elif game.template_id == 'flashcards' %}
+    {% for card in game.payload_json['cards'] %}
+    <article class="preview-item">
+      <h3>{{ card.front }}</h3>
+      <p>{{ card.back }}</p>
+      <p class="meta">{{ card.skill_id }}</p>
+    </article>
+    {% endfor %}
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Редактировать JSON</h2>
+  <form action="/games/{{ game.id }}" method="post" class="stack">
+    <label>
+      Название
+      <input type="text" name="title" value="{{ game.title }}">
+    </label>
+    <label>
+      Payload
+      <textarea name="payload_text" rows="18">{{ payload_pretty }}</textarea>
+    </label>
+    <button type="submit">Сохранить</button>
+  </form>
+</section>
+{% endblock %}

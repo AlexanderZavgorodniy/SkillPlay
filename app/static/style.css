@@ -1,0 +1,164 @@
+:root {
+  --bg: #f3efe6;
+  --ink: #1c2420;
+  --muted: #5b675f;
+  --panel: #fffdf8;
+  --line: #d7d0c2;
+  --accent: #0f6a5a;
+  --accent-ink: #f4fffb;
+  --ok: #1f7a45;
+  --font: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #e7f2ee 0, transparent 40%),
+    linear-gradient(180deg, #ebe4d6, var(--bg));
+  min-height: 100vh;
+}
+a { color: var(--accent); }
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.wrap {
+  width: min(920px, calc(100% - 2rem));
+  margin: 1.5rem auto 3rem;
+}
+.hero h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.hero p, .meta { color: var(--muted); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+  box-shadow: 0 10px 30px rgba(40, 50, 40, 0.04);
+}
+.stack { display: grid; gap: 0.85rem; }
+label { display: grid; gap: 0.35rem; font-weight: 600; }
+input, textarea, select, button {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+}
+textarea { resize: vertical; line-height: 1.4; }
+button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  width: fit-content;
+}
+button:hover { filter: brightness(1.05); }
+.cards-list, .skills, .plain-list, .questions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.cards-list li, .skills li, .preview-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  background: #fff;
+}
+.cards-list span, .skill-head span, .meta { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.skill-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+blockquote {
+  margin: 0.5rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+.material {
+  white-space: pre-wrap;
+  background: #f7f3ea;
+  border-radius: 10px;
+  padding: 0.8rem;
+  overflow: auto;
+}
+.simple { width: 100%; border-collapse: collapse; }
+.simple th, .simple td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  vertical-align: top;
+}
+.ok { color: var(--ok); font-weight: 600; }
+.share-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.share-row input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.button-link {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-weight: 700;
+}
+.play-top .brand { font-size: 1rem; }
+.score { font-size: 1.15rem; font-weight: 700; margin-top: 1rem; }
+.options, .flash-actions, .match-col {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+button.option, button.flashcard, button.ghost, button.know, button.next {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button.option.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15, 106, 90, 0.15); }
+button.option.good, button.know { background: #e7f6ec; border-color: #9fd0b0; }
+button.option.bad { background: #fdeceb; border-color: #efb4ae; }
+button.ghost { background: transparent; }
+button.flashcard {
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 1.2rem;
+}
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 640px) {
+  .top { flex-direction: column; align-items: flex-start; }
+  .match-grid { grid-template-columns: 1fr; }
+}

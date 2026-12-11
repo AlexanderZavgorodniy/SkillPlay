@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ game.title }} — игра</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="play-body">
+  <header class="top play-top">
+    <span class="brand">{{ game.title }}</span>
+    <span class="meta">{{ template_meta.name or game.template_id }} · анонимный режим</span>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <div id="play-root" data-template="{{ game.template_id }}"></div>
+      <p id="play-score" class="score" hidden></p>
+      <button type="button" id="play-restart" class="ghost" hidden>Сыграть ещё раз</button>
+    </section>
+  </main>
+  <script id="game-data" type="application/json">{{ game.payload_json | tojson }}</script>
+  <script src="/static/play.js"></script>
+</body>
+</html>
